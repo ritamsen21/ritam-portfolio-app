@@ -1,59 +1,16 @@
-# RitamPortfolioApp
+﻿# Ritam Sen · Engineering portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.6.
+[Live portfolio](https://ritamsen21.github.io/ritam-portfolio-app/)
 
-## Development server
+Angular 19 portfolio with a filterable project gallery, lightweight CSS motion and accessible section navigation.
 
-To start a local development server, run:
+Run `npm ci` followed by `npm start` for development. Run `npm run build -- --base-href /ritam-portfolio-app/` for GitHub Pages. Publish the browser directory under dist/ritam-portfolio-app to gh-pages, with a copy of index.html as 404.html for legacy links.
 
-```bash
-ng serve
-```
+Edit the layout in src/app/app.component.html and project data in src/app/app.component.ts. The downloadable résumé and portrait are under src/assets.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+## ClinicFlow
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The Angular demo runs locally in the browser with three synthetic requests. The standalone Python example mirrors the same scheduling rules. It requires no credentials, patient records or external calendar.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+In a Python 3.11+ virtual environment, run `python -m pip install fastapi uvicorn` and `python -m uvicorn clinicflow:app`. Visit http://127.0.0.1:8000/docs and try POST /schedule with `{"case_id":"CF-01"}`. To approve the proposal, submit `{"case_id":"CF-01","approve_slot":"Mon 11:00"}`. A mismatched slot returns 409. CF-03 illustrates a request with no available slot.
