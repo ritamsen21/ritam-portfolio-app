@@ -1,51 +1,102 @@
-<div class="page-wrapper" [class.dark-mode]="isDarkMode">
-  <!-- Theme Toggle -->
-  <button class="theme-toggle" (click)="toggleTheme()" [class.dark]="isDarkMode" aria-label="Toggle Theme">
-    <i class="bi" [class.bi-moon-stars-fill]="!isDarkMode" [class.bi-sun-fill]="isDarkMode"></i>
-  </button>
-
-  <!-- Social Links -->
-  <div class="social-links-top">
-    <a href="https://www.linkedin.com/in/ritam21/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
-      <i class="bi bi-linkedin"></i>
-    </a>
-    <a href="https://medium.com/@ritamsen21" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Medium">
-      <i class="bi bi-medium"></i>
-    </a>
+﻿<a class="skip" href="#work">Skip to work</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#home" aria-label="Ritam Sen home" (click)="close()">RS<span>.</span></a>
+  <nav [class.open]="menu" id="nav">
+    @for(n of nav;track n){<a [href]="'#'+n.toLowerCase()" [class.active]="active===n" (click)="close()">{{n}}</a>}
+  </nav>
+  <div class="tools">
+    <button class="round" aria-label="Toggle light and dark mode" (click)="theme()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+    <a href="#contact" class="talk" (click)="close()">Let’s talk <span>↗</span></a>
+    <button class="round menu" (click)="menu=!menu" aria-controls="nav" [attr.aria-expanded]="menu" aria-label="Toggle navigation">{{menu?'×':'☰'}}</button>
   </div>
-
-  <!-- Quick Nav -->
-  <div class="quick-nav">
-    <a routerLink="/home" class="quick-nav-item" routerLinkActive="active">
-      <i class="bi bi-house-fill"></i>
-    </a>
-    <a routerLink="/about" class="quick-nav-item" routerLinkActive="active">
-      <i class="bi bi-person-fill"></i>
-    </a>
-    <a routerLink="/skills" class="quick-nav-item" routerLinkActive="active">
-      <i class="bi bi-stars"></i>
-    </a>
-    <a routerLink="/experience" class="quick-nav-item" routerLinkActive="active">
-      <i class="bi bi-briefcase-fill"></i>
-    </a>
-    <a routerLink="/projects" class="quick-nav-item" routerLinkActive="active">
-      <i class="bi bi-code-square"></i>
-    </a>
-    <a routerLink="/contact" class="quick-nav-item" routerLinkActive="active">
-      <i class="bi bi-envelope-fill"></i>
-    </a>
+</div></header>
+<main class="wrap">
+ <section id="home" class="hero">
+  <div class="intro">
+    <div class="eyebrow location"><i></i> Bengaluru, India</div>
+    <h1>Ritam Sen<span>.</span></h1>
+    <h2>Tech Lead 1 <b>/</b> Angular &amp; AI</h2>
+    <p>I build real-time interfaces for healthcare and finance, connecting Angular to Python APIs and AI agents that people can guide.</p>
+    <div class="actions"><a class="solid" href="#work">Explore work <span>↓</span></a><a class="resume" href="assets/Resume.pdf" download="Ritam-Sen.pdf">Résumé <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
   </div>
-
-  <!-- Main Content -->
-  <main class="main-content">
-    <div class="scroll-progress" [style.width.%]="scrollProgress"></div>
-    <router-outlet></router-outlet>
-  </main>
-
-  <!-- Background Animation -->
-  <div class="bg-animation">
-    <div class="gradient-sphere"></div>
-    <div class="gradient-sphere"></div>
-    <div class="gradient-sphere"></div>
+  <div class="art">
+    <div class="portrait"><img src="assets/images/34b211bc-9b7a-4cba-a4a1-738907aaed73.JPG" fetchpriority="high" width="453" height="551" alt="Ritam Sen"></div>
+    <svg class="orbit" viewBox="0 0 440 480" aria-hidden="true"><path d="M51 242C-109 428 249 327 392 180Q473 90 372 105"/><circle cx="397" cy="174" r="6"/></svg>
+    <div class="seal"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60,60m-43,0a43,43 0 1,1 86,0a43,43 0 1,1 -86,0"/></defs><text><textPath href="#ring" textLength="269">YEARS OF EXPERIENCE • YEARS OF EXPERIENCE • </textPath></text></svg><strong>7+</strong></div>
   </div>
-</div>
+ </section>
+ <div class="facts">
+   <div><strong>7+ <small>years</small></strong>Software engineering</div>
+   <div><strong>2+ <small>years</small></strong>Python &amp; FastAPI</div>
+   <div><strong>2+ <small>years</small></strong>Agentic AI</div>
+   <div><strong>100K<span>+</span></strong>Daily IoT events</div>
+ </div>
+ <section id="work" class="block">
+   <div class="eyebrow">01 / Selected work</div>
+   <h2>Projects you can <em>try.</em></h2>
+   <div class="feature reveal">
+    <div><div class="eyebrow">Healthcare prototype</div>
+    <h3>ClinicFlow</h3>
+    <p>A scheduling assistant checks appointment availability, proposes a matching slot and waits for a coordinator’s approval.</p>
+    <p class="fine">Angular demo · Synthetic records · Rule-based agent</p>
+    <a class="under" href="https://github.com/ritamsen21/ritam-portfolio-app/blob/master/clinicflow.py" target="_blank" rel="noopener">Python / FastAPI source ↗</a></div>
+    <div class="console">
+     <div class="eyebrow"><i></i> Scheduling desk</div>
+     <label for="case">Sample request</label>
+     <select id="case" [value]="caseIndex" (change)="choose($event)">@for(item of cases;track item.id;let i=$index){<option [value]="i">{{item.id}} · {{item.request}}</option>}</select>
+     <div aria-live="polite">
+      @if(stage===0){<p>Check the requested time against the demo calendar.</p>}
+      @else {<p>{{plan}}</p>}
+     </div>
+     @if(stage===0){<button class="solid" (click)="stage=1">Check availability ↗</button>}
+     @else {<div class="actions">@if(stage===1 && proposal){<button class="solid" (click)="stage=2">Approve slot</button>}<button class="under" (click)="stage=0">Reset demo</button></div>}
+    </div>
+   </div>
+   <div class="tabs" role="group" aria-label="Filter projects">@for(f of filters;track f){<button [attr.aria-pressed]="filter===f" (click)="filter=f">{{f}}</button>}</div>
+   <div class="projects">
+    @for(p of shown;track p.name){
+     <a class="project" [href]="p.url" target="_blank" rel="noopener">
+      <div [class]="'poster '+p.mark" aria-hidden="true">
+       @switch(p.mark){
+        @case('thread'){<svg viewBox="0 0 320 130"><path d="M-5 79Q52 112 108 53C161 -8 76 -3 94 71S220 104 225 50S160 36 196 79Q239 125 333 42"/></svg>}
+        @case('agent'){<div class="iris">@for(i of petals; track i){<i [style.transform]="'rotate('+i*15+'deg)'"></i>}</div>}
+        @case('sun'){<div class="weather"></div>}
+        @case('shop'){<span>Aa</span>}
+        @case('finance'){<div class="bars">@for(i of [32,55,42,73,58,96];track i){<i [style.height.%]="i"></i>}</div>}
+        @case('smile'){<div class="face">••</div>}
+       }
+      </div>
+      <div class="projectTitle"><h3>{{p.name}}</h3><span>↗</span></div>
+      <div class="eyebrow">{{p.type}}</div><p>{{p.detail}}</p>
+     </a>
+    }
+   </div>
+ </section>
+ <section class="block split" id="skills">
+  <div><div class="eyebrow">02 / Skills</div><h2>My <em>toolkit.</em></h2></div>
+  <div>@for(s of skills;track s.name;let first=$first){<details [open]="first"><summary>{{s.name}}</summary><strong>{{s.tools}}</strong><p>{{s.info}}</p></details>}</div>
+ </section>
+ <section id="experience" class="block split reveal">
+   <div><div class="eyebrow">03 / Experience</div><h2>Career <em>notes.</em></h2></div>
+   <div>
+    <article><div class="eyebrow">Dec 2021 — Present · Bengaluru</div><h3>CitiusTech</h3><strong>Tech Lead 1 · Previously Senior Software Engineer</strong>
+    <p>On DaVita’s Centre Without Walls platform, I built dialysis dashboards that process over 100,000 events a day. Angular, NgRx and WebSockets helped cut refresh latency by 40%.</p>
+    <p>I also built a microfrontend platform so teams could release views independently, bringing release cycles down from two weeks to six days.</p></article>
+    <article><div class="eyebrow">Jun 2019 — Dec 2021 · Chennai</div><h3>Capgemini</h3><strong>Associate Consultant</strong>
+    <p>I built trading views for Morgan Stanley’s D2 Equity Syndicate dashboard using AG Grid, Highcharts and Web Workers. Migrating legacy AngularJS screens to Angular cut load times by 50%.</p></article>
+   </div>
+ </section>
+ <section id="about" class="block split reveal">
+  <div><div class="eyebrow">04 / About</div><h2>Off the <em>clock.</em></h2></div>
+  <div><p class="story">I’m Ritam, an engineer in Bengaluru. One question keeps coming up in my work. When software suggests a decision, how do you help someone check it?</p>
+  <p>That question shapes my side projects. In Loose Ends, you can compare a suggested task with the original message. In ClinicFlow, you see the proposed slot before approving it.</p>
+  <p><strong>B.Tech · 2018</strong><br>College of Engineering &amp; Management, Kolaghat</p>
+  <p><strong>Certifications</strong><br>HackerRank Angular and JavaScript · freeCodeCamp Responsive Web Design</p></div>
+ </section>
+</main>
+<footer id="contact"><div class="wrap">
+ <div class="eyebrow">05 / Contact</div><h2>Let’s <em>talk.</em></h2>
+ <div class="actions"><a href="mailto:ritamsen21@gmail.com">ritamsen21&#64;gmail.com</a><button class="under" (click)="copy()" aria-live="polite">{{copied?'Copied!':'Copy email'}}</button></div>
+ <div class="links"><a href="https://github.com/ritamsen21">GitHub ↗</a><a href="https://www.linkedin.com/in/ritam21/">LinkedIn ↗</a><a href="https://medium.com/@ritamsen21">Medium ↗</a><a href="#home">Back to top ↑</a></div>
+</div></footer>
+
