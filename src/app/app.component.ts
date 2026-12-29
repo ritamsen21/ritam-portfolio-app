@@ -21,7 +21,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   ];
   readonly skills = [
     {name:'Angular & UI engineering', tools:'Angular · TypeScript · RxJS · NgRx · SCSS', info:'I build dashboards that stay responsive as data changes. I use Web Workers for heavy processing, WebSockets for updates and microfrontends for independent releases.'},
-    {name:'Agentic AI', tools:'Groq · OpenAI APIs · SSE · Prompt orchestration', info:'I connect language models to interfaces that stream results and let people check a proposed action before accepting it. My project assistant uses Groq for analysis.'},
+    {name:'Agentic AI', tools:'RAG · MCP · OpenAI APIs · Groq · SSE', info:'I connect language models to interfaces that stream results and let people check a proposed action before accepting it. In SignalDesk, retrieval connects a ticket to runbook evidence, and tool calls bring service observations into the investigation.'},
     {name:'Python & backend', tools:'Python · FastAPI · REST · PostgreSQL', info:'I use Python and FastAPI to connect Angular views to backend services, with typed request models, input validation and explicit error responses.'},
     {name:'Quality & delivery', tools:'Jest · Jasmine · Docker · GCP · CI/CD', info:'I test component behavior and use Lighthouse and Core Web Vitals to find performance issues. At CitiusTech, our automated tests covered over 90% of the code.'}
   ];
@@ -58,7 +58,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   private timer?: ReturnType<typeof setTimeout>;
   get shown(){return this.projects.filter(p=>this.filter==='All'||p.group===this.filter)}
   ngAfterViewInit(){
-    try {document.documentElement.classList.toggle('dark',localStorage.getItem('darkMode')==='true')} catch {}
+    try {document.documentElement.classList.toggle('dark',localStorage.getItem('darkMode')!=='false')} catch {}
     if ('IntersectionObserver' in window) {
       this.observer=new IntersectionObserver(entries=>{
         for(const e of entries) if(e.isIntersecting){
